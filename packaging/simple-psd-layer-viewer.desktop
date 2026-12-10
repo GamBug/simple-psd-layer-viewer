@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Image Workbench (PSD)
+Name[vi]=Image Workbench (PSD)
+GenericName=PSD Layer Editor
+GenericName[vi]=Ứng dụng mở/sửa file PSD
+Comment=View, edit and export Photoshop PSD layers
+Comment[vi]=Xem, sửa và xuất các layer của file PSD
+Exec=__EXEC__ %F
+Icon=simple-psd-layer-viewer
+Terminal=false
+Categories=Graphics;2DGraphics;RasterGraphics;
+MimeType=image/vnd.adobe.photoshop;image/x-photoshop;image/psd;application/x-photoshop;application/photoshop;
+Keywords=psd;photoshop;image;layer;photo;

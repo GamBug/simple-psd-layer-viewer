@@ -1,0 +1,5 @@
+node_modules/
+dist/
+plans/backups/
+.DS_Store
+*.log

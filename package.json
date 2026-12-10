@@ -1,0 +1,24 @@
+{
+  "name": "simple-psd-layer-viewer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "ubuntu:install": "bash packaging/install.sh",
+    "ubuntu:uninstall": "bash packaging/uninstall.sh"
+  },
+  "dependencies": {
+    "@imgly/background-removal": "^1.7.0",
+    "ag-psd": "^31.0.2"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vite": "^6.3.5",
+    "vitest": "^4.1.10",
+    "vitest-canvas-mock": "^1.1.4"
+  }
+}
