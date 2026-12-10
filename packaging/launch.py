@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ubuntu launcher for Simple PSD Layer Viewer (Image Workbench).
+"""Ubuntu launcher for PSD Layer Editor.
 
 Serves the built web app from a tiny local server (127.0.0.1 only) and opens
 it in a browser app window. Files handed over by the file manager (`%F`) are
@@ -248,7 +248,7 @@ def main(argv=None) -> int:
         msg = (f"Chưa có bản build tại {dist}. "
                "Chạy `npm run build` (hoặc cài lại bằng packaging/install.sh).")
         print(msg, file=sys.stderr)
-        notify("Image Workbench", msg)
+        notify("PSD Layer Editor", msg)
         return 2
 
     port = ensure_server(dist)

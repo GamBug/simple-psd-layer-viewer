@@ -325,9 +325,9 @@ export class CanvasRenderer {
     pat.width = size * 2;
     pat.height = size * 2;
     const pc = pat.getContext('2d');
-    pc.fillStyle = '#c8c8c8';
+    pc.fillStyle = '#3d3d3d';
     pc.fillRect(0, 0, size * 2, size * 2);
-    pc.fillStyle = '#9a9a9a';
+    pc.fillStyle = '#2b2b2b';
     pc.fillRect(size, 0, size, size);
     pc.fillRect(0, size, size, size);
     this._checkerPattern = this.ctx.createPattern(pat, 'repeat');

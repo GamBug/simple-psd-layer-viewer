@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Simple PSD Layer Viewer as a per-user Ubuntu app:
+# Install PSD Layer Editor as a per-user Ubuntu app:
 #   ~/.local/bin/simple-psd-layer-viewer            (launcher)
 #   ~/.local/share/simple-psd-layer-viewer/dist     (built web app)
 #   ~/.local/share/applications/*.desktop           (menu + file associations)
@@ -48,7 +48,7 @@ done
 echo
 echo "Đã cài xong. Kiểm tra:"
 echo "  Ứng dụng mặc định cho .psd: $(xdg-mime query default image/vnd.adobe.photoshop || echo '(chưa đặt)')"
-echo "  Nhấp đúp vào bất kỳ file .psd nào trong Files, hoặc mở 'Image Workbench (PSD)' từ Activities."
+echo "  Nhấp đúp vào bất kỳ file .psd nào trong Files, hoặc mở 'PSD Layer Editor' từ Activities."
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
   *) echo "  Lưu ý: $BIN_DIR chưa có trong PATH (thường Ubuntu đã tự thêm khi đăng nhập lại)." ;;

@@ -4,7 +4,7 @@
 
 const NO_DOC_CONTROLS = [
   '.tool-btn',
-  '#btn-save', '#btn-save-as', '#btn-quick-export', '#btn-export-menu',
+  '#btn-save', '#btn-save-as', '#btn-quick-export', '#btn-export-menu', '#btn-export-options',
   '#btn-undo', '#btn-redo',
   '#btn-add-layer', '#btn-duplicate-layer', '#btn-remove-bg', '#btn-merge', '#btn-delete-layer',
   '#layer-blend-mode', '#layer-opacity',

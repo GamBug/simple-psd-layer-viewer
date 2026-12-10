@@ -103,7 +103,7 @@ export class SaveModalController {
 
   open(defaultFormat = 'psd') {
     if (this.layerManager.layers.length === 0) {
-      alert('Không có layer nào để lưu.');
+      alert('Chưa có lớp nào để lưu.');
       return;
     }
 
@@ -245,7 +245,7 @@ export class SaveModalController {
 
   async doQuickSave() {
     if (this.layerManager.layers.length === 0) {
-      alert('Không có layer nào để lưu.');
+      alert('Chưa có lớp nào để lưu.');
       return;
     }
 
@@ -282,7 +282,7 @@ export class SaveModalController {
 
   async doQuickExportPng() {
     if (this.layerManager.layers.length === 0) {
-      alert('Không có layer nào để xuất.');
+      alert('Chưa có lớp nào để xuất.');
       return;
     }
 

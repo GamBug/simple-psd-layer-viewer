@@ -16,6 +16,7 @@ export class ResizeApp {
     this.widthInput = document.getElementById('standalone-resize-w');
     this.heightInput = document.getElementById('standalone-resize-h');
     this.qualitySelect = document.getElementById('standalone-resize-quality');
+    this.pixelatedInput = document.getElementById('standalone-resize-pixelated');
     this.aspectButton = document.getElementById('standalone-aspect-lock');
     this.fileInput = document.getElementById('resize-file-input');
     this.copyButton = document.getElementById('resize-copy');
@@ -93,6 +94,7 @@ export class ResizeApp {
     });
 
     this.qualitySelect.addEventListener('change', () => this.render());
+    this.pixelatedInput?.addEventListener('change', () => this.render());
 
     document.querySelectorAll('[data-resize-pct]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -207,7 +209,7 @@ export class ResizeApp {
     this.preview.width = width;
     this.preview.height = height;
     const context = this.preview.getContext('2d');
-    const pixelated = this.qualitySelect.value === 'pixelated';
+    const pixelated = Boolean(this.pixelatedInput?.checked);
     context.imageSmoothingEnabled = !pixelated;
     if (!pixelated) context.imageSmoothingQuality = this.qualitySelect.value;
     context.clearRect(0, 0, width, height);

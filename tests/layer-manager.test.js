@@ -58,6 +58,30 @@ describe('LayerManager Unit Tests', () => {
     expect(lm.getLayer(id).visible).toBe(true);
   });
 
+  it('should solo a layer and unsolo back to all visible', () => {
+    const id1 = lm.addTransparentLayer('Layer 1');
+    const id2 = lm.addTransparentLayer('Layer 2');
+    const id3 = lm.addTransparentLayer('Layer 3');
+
+    lm.toggleSolo(id2);
+    expect(lm.getLayer(id1).visible).toBe(false);
+    expect(lm.getLayer(id2).visible).toBe(true);
+    expect(lm.getLayer(id3).visible).toBe(false);
+
+    lm.toggleSolo(id2);
+    expect(lm.layers.every((l) => l.visible)).toBe(true);
+  });
+
+  it('soloing a hidden layer makes only it visible', () => {
+    const id1 = lm.addTransparentLayer('Layer 1');
+    const id2 = lm.addTransparentLayer('Layer 2');
+    lm.toggleVisibility(id2);
+
+    lm.toggleSolo(id2);
+    expect(lm.getLayer(id1).visible).toBe(false);
+    expect(lm.getLayer(id2).visible).toBe(true);
+  });
+
   it('should move layer up and down', () => {
     const id1 = lm.addTransparentLayer('Layer 1');
     const id2 = lm.addTransparentLayer('Layer 2');

@@ -5,8 +5,8 @@
 // Alt+click toggles the red mask view.
 import { ICONS } from './icons.js';
 
-const THUMB_W = 32;
-const THUMB_H = 26;
+const THUMB_W = 56;
+const THUMB_H = 38;
 
 function makeButton(className, content, title, ariaLabel, onClick) {
   const btn = document.createElement('button');
@@ -17,7 +17,7 @@ function makeButton(className, content, title, ariaLabel, onClick) {
   btn.setAttribute('aria-label', ariaLabel);
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
-    onClick();
+    onClick(e);
   });
   return btn;
 }
@@ -147,16 +147,19 @@ export function createLayersPanel({
     const eyeBtn = makeButton(
       'layer-eye',
       layer.visible ? ICONS.eye : ICONS.eyeOff,
-      layer.visible ? 'Hide layer' : 'Show layer',
-      layer.visible ? `Hide ${layer.name}` : `Show ${layer.name}`,
-      () => layerManager.toggleVisibility(layer.id)
+      'Ẩn/hiện lớp · Alt+bấm: chỉ hiện lớp này',
+      layer.visible ? `Ẩn lớp ${layer.name}` : `Hiện lớp ${layer.name}`,
+      (e) => {
+        if (e?.altKey) layerManager.toggleSolo(layer.id);
+        else layerManager.toggleVisibility(layer.id);
+      }
     );
 
     const lockBtn = makeButton(
       'layer-lock' + (layer.alphaLock ? ' active' : ''),
       layer.alphaLock ? ICONS.lock : ICONS.unlock,
-      layer.alphaLock ? 'Unlock Transparency (Alpha Lock)' : 'Lock Transparency (Alpha Lock)',
-      layer.alphaLock ? `Unlock Alpha ${layer.name}` : `Lock Alpha ${layer.name}`,
+      layer.alphaLock ? 'Mở khóa pixel trong suốt' : 'Khóa pixel trong suốt',
+      layer.alphaLock ? `Mở khóa pixel trong suốt của ${layer.name}` : `Khóa pixel trong suốt của ${layer.name}`,
       () => layerManager.toggleAlphaLock(layer.id)
     );
 
@@ -199,7 +202,7 @@ export function createLayersPanel({
     const nameSpan = document.createElement('span');
     nameSpan.className = 'layer-name';
     nameSpan.textContent = layer.name;
-    nameSpan.title = 'Double click or press F2 to rename';
+    nameSpan.title = 'Nhấp đúp hoặc F2 để đổi tên';
     const triggerRename = () => startRename(layer, nameSpan);
     nameSpan.addEventListener('dblclick', (e) => {
       e.stopPropagation();
@@ -207,20 +210,20 @@ export function createLayersPanel({
     });
 
     const upBtn = makeButton(
-      'layer-order-btn', ICONS.chevronUp, 'Move layer up', `Move ${layer.name} up`,
+      'layer-order-btn', ICONS.chevronUp, 'Đưa lớp lên', `Đưa ${layer.name} lên`,
       () => layerManager.moveLayerUp(layer.id)
     );
     upBtn.disabled = (originalIndex === totalLayers - 1);
 
     const downBtn = makeButton(
-      'layer-order-btn', ICONS.chevronDown, 'Move layer down', `Move ${layer.name} down`,
+      'layer-order-btn', ICONS.chevronDown, 'Đưa lớp xuống', `Đưa ${layer.name} xuống`,
       () => layerManager.moveLayerDown(layer.id)
     );
     downBtn.disabled = (originalIndex === 0);
 
     const exportBtn = makeButton(
-      'layer-export', ICONS.copy, 'Copy layer as PNG to clipboard',
-      `Copy ${layer.name} as PNG to clipboard`,
+      'layer-export', ICONS.copy, 'Copy lớp dưới dạng PNG',
+      `Copy ${layer.name} dưới dạng PNG`,
       async () => {
         try {
           const blob = await exportLayerPng(layer);

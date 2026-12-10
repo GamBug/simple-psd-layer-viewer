@@ -250,6 +250,21 @@ export class LayerManager {
     }
   }
 
+  /**
+   * Solo: show only this layer. Soloing the already-soloed layer shows every
+   * layer again. Each visibility change is its own undoable props entry,
+   * matching toggleVisibility.
+   */
+  toggleSolo(id) {
+    const layer = this.getLayer(id);
+    if (!layer || this.layers.length < 2) return;
+    const others = this.layers.filter((l) => l.id !== id);
+    const isSolo = layer.visible && others.every((l) => !l.visible);
+    this._changeProps(layer, { visible: true });
+    for (const other of others) this._changeProps(other, { visible: isSolo });
+    this._notify();
+  }
+
   toggleAlphaLock(id) {
     const layer = this.getLayer(id);
     if (layer) {

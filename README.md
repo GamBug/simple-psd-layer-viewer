@@ -1,7 +1,8 @@
-# Image Workbench — Simple PSD Layer Viewer
+# PSD Layer Editor
 
-Ứng dụng web xem/sửa PSD theo lớp (và resize ảnh) chạy trong trình duyệt,
-đã được đóng gói thành **ứng dụng Ubuntu** — nhấp đúp file `.psd` trong
+Mở file PSD, sửa theo từng lớp và xuất ảnh — ngay trong trình duyệt.
+Resize ảnh là tiện ích phụ kèm theo ở tab Resize. Ứng dụng cũng được
+đóng gói thành **ứng dụng Ubuntu** — nhấp đúp file `.psd` trong
 Files là mở ngay, không cần gõ lệnh.
 
 ## Cài đặt trên Ubuntu
@@ -24,7 +25,7 @@ Lệnh cài đặt sẽ:
    (`image/vnd.adobe.photoshop` và các alias của nó).
 
 Sau đó chỉ cần nhấp đúp file `.psd`. Muốn mở từ menu Activities, tìm
-**Image Workbench (PSD)**.
+**PSD Layer Editor**.
 
 > Sau khi sửa code, chạy lại `npm run ubuntu:install` để cập nhật bản đã cài.
 

@@ -33,7 +33,6 @@ const imageFileInput = document.getElementById('image-file-input');
 const layersList = document.getElementById('layers-list');
 const inpaintHistoryEl = document.getElementById('inpaint-history');
 const inpaintHint = document.getElementById('inpaint-hint');
-const inpaintSteps = document.getElementById('inpaint-steps');
 const btnPasteInpaint = document.getElementById('btn-paste-inpaint');
 const btnApplyInpaint = document.getElementById('btn-apply-inpaint');
 const btnCancelInpaint = document.getElementById('btn-cancel-inpaint');
@@ -53,6 +52,7 @@ const layerOpacityInput = document.getElementById('layer-opacity');
 const layerOpacityVal = document.getElementById('layer-opacity-val');
 const maskEditIndicator = document.getElementById('mask-edit-indicator');
 const inpaintPanelEl = document.getElementById('inpaint-panel');
+const selectionBar = document.getElementById('selection-bar');
 const btnToggleInpaint = document.getElementById('btn-toggle-inpaint');
 
 // ───────── Global File State ─────────
@@ -380,7 +380,7 @@ document.getElementById('btn-add-layer').addEventListener('click', () => {
 document.getElementById('btn-duplicate-layer').addEventListener('click', () => {
   const selected = layerManager.getSelectedLayer();
   if (!selected) {
-    alert('Select a layer to duplicate.');
+    alert('Hãy chọn một lớp để nhân bản.');
     return;
   }
   layerManager.duplicateLayer(selected.id);
@@ -389,7 +389,7 @@ document.getElementById('btn-duplicate-layer').addEventListener('click', () => {
 document.getElementById('btn-remove-bg').addEventListener('click', async () => {
   const selected = layerManager.getSelectedLayer();
   if (!selected) {
-    alert('Select a layer to remove its background.');
+    alert('Hãy chọn một lớp để xóa nền.');
     return;
   }
 
@@ -417,7 +417,7 @@ document.getElementById('btn-remove-bg').addEventListener('click', async () => {
     }
   } catch (err) {
     console.error('AI background removal error:', err);
-    alert('AI Background removal failed: ' + err.message);
+    alert('Xóa nền bằng AI thất bại: ' + err.message);
   } finally {
     btn.disabled = false;
     btn.innerHTML = origHtml;
@@ -427,7 +427,7 @@ document.getElementById('btn-remove-bg').addEventListener('click', async () => {
 document.getElementById('btn-merge').addEventListener('click', () => {
   const idx = layerManager.getSelectedIndex();
   if (idx <= 0) {
-    alert('Select a layer that has another layer below it to merge.');
+    alert('Hãy chọn một lớp có lớp khác ở bên dưới để gộp.');
     return;
   }
   // A refused merge (for example a hidden layer) changes nothing, so keep the selection.
@@ -696,11 +696,11 @@ function updateInpaintPanel() {
   inpaintHint.style.display = hasSelection ? 'none' : 'block';
   inpaintCanvas.style.display = hasSelection ? 'block' : 'none';
 
-  // Highlight the current step of: select -> paste -> apply
-  const step = pending ? 3 : hasSelection ? 2 : 1;
-  inpaintSteps.querySelectorAll('[data-step]').forEach(el => {
-    el.classList.toggle('current', Number(el.dataset.step) === step);
-  });
+  // Selection refinement floats next to the selection on the canvas.
+  if (selectionBar) {
+    selectionBar.hidden = !hasSelection;
+    if (hasSelection) positionSelectionBar();
+  }
 
   const panelExpanded = hasSelection || inpaintUserExpanded;
   inpaintPanelEl?.classList.toggle('collapsed', !panelExpanded);
@@ -719,6 +719,37 @@ function updateInpaintPanel() {
   refinePxInput.disabled = pending;
   maskViewToggle.disabled = pending;
 }
+
+/** Places the floating refinement bar just below the selection, clamped inside the canvas area. */
+function positionSelectionBar() {
+  if (!selectionBar || selectionBar.hidden || !inpaint.selection) return;
+  const sel = inpaint.selection;
+  const areaRect = canvasArea.getBoundingClientRect();
+  const rect = mainCanvas.getBoundingClientRect();
+  const barW = selectionBar.offsetWidth;
+  const barH = selectionBar.offsetHeight;
+  if (!areaRect.width || !rect.width || !barW || !barH) {
+    selectionBar.style.left = '50%';
+    selectionBar.style.top = '12px';
+    selectionBar.style.transform = 'translateX(-50%)';
+    return;
+  }
+  const scaleX = rect.width / (mainCanvas.width || 1);
+  const scaleY = rect.height / (mainCanvas.height || 1);
+  const centerX = rect.left - areaRect.left + (sel.x + sel.w / 2) * scaleX;
+  const belowY = rect.top - areaRect.top + (sel.y + sel.h) * scaleY + 10;
+  const aboveY = rect.top - areaRect.top + sel.y * scaleY - barH - 10;
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+  selectionBar.style.transform = 'none';
+  selectionBar.style.left = `${clamp(centerX - barW / 2, 8, areaRect.width - barW - 8)}px`;
+  selectionBar.style.top = `${clamp(belowY + barH <= areaRect.height - 8 ? belowY : aboveY, 8, areaRect.height - barH - 8)}px`;
+}
+
+// Zoom and pan rewrite the canvas transform style; keep the bar glued to the selection.
+if (typeof MutationObserver !== 'undefined' && selectionBar) {
+  new MutationObserver(() => positionSelectionBar()).observe(mainCanvas, { attributes: true, attributeFilter: ['style'] });
+}
+window.addEventListener('resize', () => positionSelectionBar());
 
 /** Commits the pending inpaint image (button / Enter). Returns true when something was applied. */
 function applyPendingPlacement() {

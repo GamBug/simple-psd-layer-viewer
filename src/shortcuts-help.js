@@ -7,13 +7,13 @@ export const SHORTCUT_GROUPS = [
   {
     title: 'Công cụ',
     rows: [
-      { keys: ['V'], label: 'Di chuyển và chọn layer' },
+      { keys: ['V'], label: 'Di chuyển lớp' },
       { keys: ['B'], label: 'Cọ vẽ' },
-      { keys: ['S'], label: 'Làm mờ và pha màu (Smudge)' },
+      { keys: ['S'], label: 'Nhòe màu' },
       { keys: ['E'], label: 'Tẩy' },
-      { keys: ['I'], label: 'Lấy màu (Eyedropper)' },
-      { keys: ['R'], label: 'Chọn hình chữ nhật (Inpaint)' },
-      { keys: ['A'], label: 'Lasso chọn tự do (Inpaint)' },
+      { keys: ['I'], label: 'Hút màu' },
+      { keys: ['R'], label: 'Chọn vùng chữ nhật (inpaint)' },
+      { keys: ['A'], label: 'Chọn vùng tự do (inpaint)' },
       { keys: ['G'], label: 'Gradient' },
       { keys: ['['], label: 'Giảm kích thước cọ' },
       { keys: [']'], label: 'Tăng kích thước cọ' }
@@ -25,12 +25,12 @@ export const SHORTCUT_GROUPS = [
       { keys: ['Ctrl', 'Z'], label: 'Hoàn tác' },
       { keys: ['Ctrl', 'Y'], label: 'Làm lại' },
       { keys: ['Ctrl', 'Shift', 'Z'], label: 'Làm lại (phím thay thế)' },
-      { keys: ['Delete'], label: 'Xóa layer đang chọn' },
-      { keys: ['Ctrl', 'Shift', 'N'], label: 'Thêm layer trong suốt' },
+      { keys: ['Delete'], label: 'Xóa lớp đang chọn' },
+      { keys: ['Ctrl', 'Shift', 'N'], label: 'Thêm lớp trống trong suốt' },
       { keys: ['Ctrl', 'N'], label: 'Tạo project mới từ ảnh' },
       { keys: ['Ctrl', 'O'], label: 'Mở file PSD' },
       { keys: ['Ctrl', 'S'], label: 'Lưu nhanh' },
-      { keys: ['Ctrl', 'Shift', 'S'], label: 'Lưu thành... (Save As)' },
+      { keys: ['Ctrl', 'Shift', 'S'], label: 'Lưu thành…' },
       { keys: ['Ctrl', 'Shift', 'E'], label: 'Xuất PNG nhanh' }
     ]
   },
@@ -47,7 +47,7 @@ export const SHORTCUT_GROUPS = [
     rows: [
       { keys: ['F'], label: 'Về zoom 100%' },
       { keys: ['Space'], label: 'Giữ và kéo chuột để di chuyển khung nhìn' },
-      { keys: ['Ctrl', 'Alt', 'I'], label: 'Chuyển sang Image Resize' },
+      { keys: ['Ctrl', 'Alt', 'I'], label: 'Chuyển sang Resize ảnh' },
       { keys: ['?'], label: 'Mở bảng phím tắt này' }
     ]
   }
