@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  // Relative base so one build works from GitHub Pages subpath, Vite preview, and the Ubuntu launcher (serves dist at /).
+  base: './',
   server: {
     port: 3000,
     open: true
